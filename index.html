@@ -7,18 +7,19 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Daily Work Report">
 <meta name="theme-color" content="#111827">
-<title>Daily Work Report — V5.1</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<title>Daily Work Report — V5.2</title>
 <style>
 *{box-sizing:border-box}body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;margin:0;background:#f4f6f8;color:#1f2937;-webkit-text-size-adjust:100%}
 .wrap{max-width:980px;margin:0 auto;padding:18px 14px 40px}.top{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:14px}h1{margin:0;font-size:25px}.sub,.tag{color:#6b7280;font-size:13px}.card{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:18px;margin:12px 0;box-shadow:0 2px 8px rgba(0,0,0,.04)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.full{grid-column:1/-1}label{font-weight:650;font-size:13px;display:block;margin:8px 0 6px}input,textarea{width:100%;border:1px solid #cfd5dd;border-radius:9px;padding:11px;font:inherit;background:#fff;font-size:16px}textarea{min-height:105px;resize:vertical}.btn{border:0;border-radius:9px;padding:11px 14px;font-weight:700;cursor:pointer;background:#111827;color:#fff;margin-top:10px;min-height:42px}.btn.secondary{background:#e5e7eb;color:#111827}.btn.green{background:#166534}.btn.blue{background:#1d4ed8}.btn.small{padding:8px 11px;font-size:13px;min-height:38px}.row{display:flex;gap:8px;flex-wrap:wrap}.out{margin-top:12px;background:#f8fafc;border:1px solid #dfe5ec;border-radius:9px;padding:12px;white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13px;line-height:1.5;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}.history{font-size:13px;color:#374151}.history div{padding:7px 0;border-bottom:1px solid #eee}.notice{background:#eef6ff;border:1px solid #bfdbfe;border-radius:10px;padding:11px;font-size:13px;margin-top:10px}.success{color:#166534;font-weight:650}.danger{color:#991b1b;font-weight:650}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.full{grid-column:1/-1}label{font-weight:650;font-size:13px;display:block;margin:8px 0 6px}input,textarea{width:100%;border:1px solid #cfd5dd;border-radius:9px;padding:11px;font:inherit;background:#fff;font-size:16px}textarea{min-height:105px;resize:vertical}.btn{border:0;border-radius:9px;padding:11px 14px;font-weight:700;cursor:pointer;background:#111827;color:#fff;margin-top:10px;min-height:48px}.btn.secondary{background:#e5e7eb;color:#111827}.btn.green{background:#166534}.btn.blue{background:#1d4ed8}.btn.small{padding:8px 11px;font-size:13px;min-height:44px}.row{display:flex;gap:8px;flex-wrap:wrap}.out{margin-top:12px;background:#f8fafc;border:1px solid #dfe5ec;border-radius:9px;padding:12px;white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13px;line-height:1.5;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}.history{font-size:13px;color:#374151}.history div{padding:7px 0;border-bottom:1px solid #eee}.notice{background:#eef6ff;border:1px solid #bfdbfe;border-radius:10px;padding:11px;font-size:13px;margin-top:10px}.success{color:#166534;font-weight:650}.danger{color:#991b1b;font-weight:650}.kr-card{border:1px solid #dfe5ec;border-radius:12px;padding:12px;margin:10px 0;background:#fbfdff}.status-group{display:flex;gap:8px;flex-wrap:wrap}.status-group label{margin:0;flex:1;min-width:100px}.status-group input{position:absolute;opacity:0}.status-group span{display:flex;align-items:center;justify-content:center;border:1px solid #cfd5dd;border-radius:10px;min-height:48px;padding:8px;text-align:center;background:#fff}.status-group input:checked+span{border-color:#1d4ed8;background:#eff6ff;color:#1d4ed8;font-weight:700}
 @media(max-width:700px){.grid{grid-template-columns:1fr}.full{grid-column:auto}.top{align-items:flex-start}.top .btn{margin-top:0}.wrap{padding-top:12px}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="top">
-    <div><h1>Daily Work Report</h1><div class="sub">V5 — phone + ThinkPad friendly</div></div>
+    <div><h1>Daily Work Report</h1><div class="sub">V5.2 — phone + ThinkPad friendly</div></div>
     <button class="btn secondary" type="button" onclick="clearDay()">New day</button>
   </div>
 
@@ -77,7 +78,18 @@
   </div>
 
   <div class="card">
-    <h2>♦️ 4. Evening Closure</h2><div class="tag">The dashboard remembers today's objectives and updates on this device.</div>
+    <h2>🌙 4. Evening OKR Report</h2><div class="tag">Your morning key results carry over exactly. Add actual achievements and choose a status.</div>
+    <div id="eveningMissing" class="notice" hidden>Complete “OKR / Task Assignment” first. The evening report will use those saved key results.</div>
+    <div id="eveningKrs"></div>
+    <label for="pendingWork">Pending work to carry forward to tomorrow</label><textarea id="pendingWork" placeholder="Add pending work, one item per line"></textarea>
+    <label for="escalation">Escalation / help needed</label><textarea id="escalation" placeholder="What help do you need? Enter Nil if none."></textarea>
+    <button class="btn" type="button" onclick="generateEvening()">Generate Evening OKR Report</button>
+    <div id="eveningOut" class="out" hidden></div>
+    <div id="eveningActions" class="row" hidden><button class="btn green small" type="button" onclick="copyOut('eveningOut')">Copy</button><button class="btn blue small" type="button" onclick="shareOut('eveningOut')">Share</button></div>
+  </div>
+
+  <div class="card">
+    <h2>♦️ 5. Evening Closure</h2><div class="tag">The dashboard remembers today's objectives and updates on this device.</div>
     <label for="closureNotes">Anything else to add (approval / pending / attention)?</label>
     <textarea id="closureNotes" placeholder="e.g. Sent ABC report for approval. XYZ confirmation is pending and I will follow up tomorrow."></textarea>
     <button class="btn" type="button" onclick="generateClosure()">Generate closure</button>
@@ -92,10 +104,12 @@
 'use strict';
 const KEY='rishi_daily_work_v5';
 const SETTINGS='rishi_settings_v5';
-let data={date:'',updates:[],objectives:[],krs:[]};
+let data={date:'',updates:[],objectives:[],krs:[],evening:{}};
 try{data=JSON.parse(localStorage.getItem(KEY)||'null')||data}catch(e){}
 const today=()=>new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'2-digit',year:'numeric'});
-if(data.date!==today()){data={date:today(),updates:[],objectives:[],krs:[]};save();}
+const ARCHIVE='rishi_daily_work_archive_v1';
+if(!Array.isArray(data.updates))data.updates=[];if(!Array.isArray(data.objectives))data.objectives=[];if(!Array.isArray(data.krs))data.krs=[];if(!data.evening)data.evening={};
+if(data.date&&data.date!==today()){try{const a=JSON.parse(localStorage.getItem(ARCHIVE)||'[]');a.unshift(data);localStorage.setItem(ARCHIVE,JSON.stringify(a.slice(0,365)))}catch(e){}data={date:today(),updates:[],objectives:[],krs:[],evening:{}};save();}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(data));}catch(e){}}
 function v(id){const e=document.getElementById(id);return e?e.value.trim():''}
 function settings(){return{name:v('name')||'Rishi',designation:'Audit Executive',branch:v('branch')||'Mumbai',location:v('dailyLocation')||'Mumbai',live:v('dailyLive')}}
@@ -106,13 +120,19 @@ function copyFallback(text){const ta=document.createElement('textarea');ta.value
 async function copyOut(id){const text=document.getElementById(id).textContent;let ok=false;try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);ok=true}}catch(e){}if(!ok)ok=copyFallback(text);if(ok)alert('Copied. Paste it into WhatsApp.');else alert('Copy was blocked by this browser. The message is selectable below — long-press (iPhone/Android) or select and copy (ThinkPad).')}
 async function shareOut(id){const text=document.getElementById(id).textContent;try{if(navigator.share){await navigator.share({text:text});return}}catch(e){if(e&&e.name==='AbortError')return}copyOut(id)}
 function generateMorning(){const s=settings(),now=new Date().toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'});show('morningOut',`☀☀☀☀☀☀☀\nMorning Message\nName:- ${s.name}\nLocation:- ${s.location}\nDate:- ${today()}\nEntry Time:- ${now}${s.live?`\nLive Location:- ${s.live}`:''}`)}
-function generateOKR(){const o=[v('obj1'),v('obj2')].filter(Boolean),k=[v('kr1'),v('kr2')].filter(Boolean),s=settings();data.objectives=o;data.krs=k;save();show('okrOut',`OKR (Objectives and Key Results) Report\n\nDate: ${today()}\nName: ${s.name}\nDesignation: ${s.designation}\nBranch: ${s.branch}\n🪁🪁🪁🪁🪁🪁🪁🪁🪁🪁\nMy work today is to achieve the following\n\n${o.map((x,i)=>`${i+1}. ${x}`).join('\n')}\n\n🪂🪂🪂🪂🪂🪂🪂🪂🪂🪂🪂\nToday My Key results will be\n\n${k.map((x,i)=>`${i+1}. ${x}`).join('\n')}`)}
+function generateOKR(){const o=[v('obj1'),v('obj2')].filter(Boolean),k=[v('kr1'),v('kr2')].filter(Boolean),s=settings();data.objectives=o;data.krs=k;data.evening=data.evening||{};save();renderEvening();show('okrOut',`OKR (Objectives and Key Results) Report\n\nDate: ${today()}\nName: ${s.name}\nDesignation: ${s.designation}\nBranch: ${s.branch}\n🪁🪁🪁🪁🪁🪁🪁🪁🪁🪁\nMy work today is to achieve the following\n\n${o.map((x,i)=>`${i+1}. ${x}`).join('\n')}\n\n🪂🪂🪂🪂🪂🪂🪂🪂🪂🪂🪂\nToday My Key results will be\n\n${k.map((x,i)=>`${i+1}. ${x}`).join('\n')}`)}
+function safeText(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderEvening(){const host=document.getElementById('eveningKrs');host.innerHTML='';document.getElementById('eveningMissing').hidden=data.krs.length>0;data.krs.forEach((kr,i)=>{const saved=(data.evening.items||[])[i]||{},card=document.createElement('div');card.className='kr-card';card.innerHTML=`<b>Key Result ${i+1}</b><div class="notice">${safeText(kr)}</div><label for="achieved${i}">Achieved</label><input id="achieved${i}" placeholder="Actual result" value="${safeText(saved.achieved||'')}"><label>Status</label><div class="status-group">${[['Done','✅ Done'],['Partly','⚠️ Partly'],['Not done','❌ Not done']].map(([val,label])=>`<label><input type="radio" name="status${i}" value="${val}" ${saved.status===val?'checked':''}><span>${label}</span></label>`).join('')}</div><div id="reasonWrap${i}" ${saved.status&&saved.status!=='Done'?'':'hidden'}><label for="reason${i}">Reason for shortfall</label><input id="reason${i}" placeholder="One-line reason" value="${safeText(saved.reason||'')}"></div>`;host.appendChild(card);card.querySelectorAll(`[name="status${i}"]`).forEach(r=>r.addEventListener('change',()=>{document.getElementById(`reasonWrap${i}`).hidden=r.value==='Done';saveEveningDraft()}));card.querySelectorAll('input').forEach(el=>el.addEventListener('input',saveEveningDraft))})}
+function saveEveningDraft(){data.evening=data.evening||{};data.evening.items=data.krs.map((_,i)=>({achieved:document.getElementById(`achieved${i}`)?.value||'',status:document.querySelector(`[name="status${i}"]:checked`)?.value||'',reason:document.getElementById(`reason${i}`)?.value||''}));data.evening.pending=v('pendingWork');data.evening.escalation=v('escalation');save()}
+function generateEvening(){if(!data.krs.length){alert('Save your morning OKR key results first.');return}saveEveningDraft();const s=settings(),items=data.krs.map((planned,i)=>({...data.evening.items[i],planned}));if(items.some(x=>!x.status)){alert('Choose a status for each key result.');return}if(items.some(x=>x.status!=='Done'&&!x.reason.trim())){alert('Add a shortfall reason for each Partly or Not done result.');return}show('eveningOut',`OKR (Objectives and Key Results) - Evening Report\n\nDate: ${today()}\nName: ${s.name}\nDesignation: ${s.designation}\nBranch: ${s.branch}\n\n🪁🪁🪁🪁🪁🪁🪁🪁🪁🪁\nObjectives I planned in the morning\n${data.objectives.map((x,i)=>`${i+1}. ${x}`).join('\n')||'1. —'}\n\n🪂🪂🪂🪂🪂🪂🪂🪂🪂🪂🪂\nKey Results: Planned vs Achieved\n\n${items.map((x,i)=>`${i+1}. Planned: ${x.planned}\n   Achieved: ${x.achieved||'—'}\n   Status: ${x.status==='Done'?'✅ Done':x.status==='Partly'?'⚠️ Partly':'❌ Not done'}`).join('\n\n')}\n\nReason for shortfall:\n${items.filter(x=>x.status!=='Done').map((x,i)=>`${i+1}. ${x.reason}`).join('\n')||'Nil'}\n\nPending work to carry forward to tomorrow:\n${v('pendingWork')||'Nil'}\n\nEscalation (if any):\n${v('escalation')||'Nil'}`)}
 function setTime(t){document.getElementById('forcedTime').value=t}
 function generateUpdate(){const notes=v('updateNotes');if(!notes){alert('Enter what you actually worked on first.');return}const s=settings(),tm=v('forcedTime')||new Date().toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'}),items=notes.split(/\n|[.;]+/).map(x=>x.trim()).filter(Boolean);data.updates.push({time:tm,notes:items});save();renderHistory();show('updateOut',`♣♣♣♣♣♣\n2 Hour Update\n\nDate: ${today()}\nLocation: ${s.location}\nTime: ${tm}\nName: ${s.name}\nWork Executed:\n\n${items.map((x,i)=>`${i+1}. ${x}`).join('\n')}`);document.getElementById('updateNotes').value=''}
 function generateClosure(){const s=settings(),all=data.updates.flatMap(x=>x.notes),extra=v('closureNotes'),executed=all.length?all:[...data.objectives],approval=[],pending=[],attention=[];if(extra){extra.split(/\n|[.;]+/).map(x=>x.trim()).filter(Boolean).forEach(x=>{const l=x.toLowerCase();if(l.includes('approval')||l.includes('approve'))approval.push(x);else if(l.includes('pending')||l.includes('tomorrow')||l.includes('follow up'))pending.push(x);else if(l.includes('issue')||l.includes('attention')||l.includes('problem'))attention.push(x);else executed.push(x)})}show('closureOut',`📣📣📣📣📣📣📣📣\n*Vertical Head Evening closure message*\n\nDate: ${today()}\nName: ${s.name}\n\n*Work Executed during the day*\n${executed.map((x,i)=>`${i+1}. ${x}`).join('\n')||'1. No additional work recorded.'}\n\n*Assignments send for approval*\n${approval.map((x,i)=>`${i+1}. ${x}`).join('\n')||'1. Nil'}\n\n*Pending works in hand with plan of action*\n${pending.map((x,i)=>`${i+1}. ${x}`).join('\n')||'1. Nil'}\n\n📣📣📣📣📣📣📣📣\n*Matters require Operations Coordinator Attention*\n${attention.map((x,i)=>`${i+1}. ${x}`).join('\n')||'1. Nil'}`)}
 function renderHistory(){const e=document.getElementById('history');e.innerHTML=data.updates.length?data.updates.map(x=>`<div><b>${x.time}</b> — ${x.notes.join(' • ')}</div>`).join(''):'No updates yet.'}
 function clearDay(){if(confirm('Start a new day? This clears today’s activity log and objectives.')){data={date:today(),updates:[],objectives:[],krs:[]};save();location.reload()}}
 renderHistory();
+document.getElementById('pendingWork').value=data.evening.pending||'';document.getElementById('escalation').value=data.evening.escalation||'';['pendingWork','escalation'].forEach(id=>document.getElementById(id).addEventListener('input',saveEveningDraft));renderEvening();
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
 </body>
 </html>

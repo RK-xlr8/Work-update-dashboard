@@ -1,4 +1,4 @@
-const CACHE = 'daily-work-report-v6';
+const CACHE = 'daily-work-report-v7';
 const ASSETS = [
   './',
   './index.html',
